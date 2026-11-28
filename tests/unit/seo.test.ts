@@ -3,7 +3,8 @@ import { contentFor, pairContent } from '../../src/lib/content';
 import { GUIDES } from '../../src/lib/guides';
 import { MEDIA_PAGES, SETTINGS } from '../../src/lib/media-pages';
 import { PAGE_TOOLS, TOOLS } from '../../src/lib/tools';
-import { UNIT_PAIRS, UNIT_SOURCES, bighaRows, factorStatement, isExactPair, valueTable } from '../../src/lib/unit-pages';
+import { SEO_OVERRIDES } from '../../src/lib/seo-pages';
+import { UNIT_PAIRS, UNIT_SOURCES, bighaRows, factorStatement, isExactPair, pairFactor, valueTable } from '../../src/lib/unit-pages';
 import { UNIT_SETS, convertUnit } from '../../src/convert/units';
 
 const words = (s: string) => s.trim().split(/\s+/).length;
@@ -139,5 +140,25 @@ describe('popular pair pages', () => {
     const rows = bighaRows();
     expect(rows.length).toBeGreaterThanOrEqual(4);
     expect(rows.find((r) => r.state.includes('Gujarat'))?.perAcre).toBe('2.5');
+  });
+});
+
+describe('hand-written titles for pages that already rank', () => {
+  it('every override belongs to a real page without its own media text, and the title and description fit', () => {
+    const titles = new Set<string>();
+    for (const [slug, o] of Object.entries(SEO_OVERRIDES)) {
+      expect(PAGE_TOOLS.some((t) => t.slug === slug), slug).toBe(true);
+      expect(MEDIA_PAGES[slug], `${slug} has media text, so the override would never show`).toBeUndefined();
+      expect(o.title.endsWith(' | iDuckConvert'), slug).toBe(true);
+      expect(o.title.length, o.title).toBeLessThanOrEqual(66);
+      expect(o.description.length, slug).toBeGreaterThanOrEqual(100);
+      expect(o.description.length, slug).toBeLessThanOrEqual(160);
+      titles.add(o.title);
+    }
+    expect(titles.size).toBe(Object.keys(SEO_OVERRIDES).length);
+  });
+  it('pair factors read as one short equation', () => {
+    expect(pairFactor({ set: 'area', from: 'acre', to: 'sqft' })).toBe('1 acre = 43,560 ft²');
+    for (const p of UNIT_PAIRS.filter((x) => x.set !== 'temperature')) expect(pairFactor(p), p.slug).toMatch(/^1 .+ = .+$/);
   });
 });

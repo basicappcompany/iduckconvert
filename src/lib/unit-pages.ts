@@ -62,6 +62,16 @@ export function factorStatement(setKey: string, from: string, to: string): strin
   return `1 ${unitWord(setKey, from, 1)} = ${formatNumber(value)} ${unitWord(setKey, to, value)}${exact ? ' exactly' : ' (approximately; see the source below)'}.`;
 }
 
+/** "1 acre = 43,560 ft²", short enough for a page title. */
+export function pairFactor(pair: { set: string; from: string; to: string }): string {
+  const set = UNIT_SETS[pair.set]!;
+  const tu = set.units.find((u) => u.id === pair.to)!;
+  const text = formatNumber(convertUnit(set, pair.from, pair.to, 1));
+  const n = Number(text);
+  const shown = Number.isFinite(n) && !/e/i.test(text) && !text.includes(',') ? n.toLocaleString('en-US', { maximumFractionDigits: 20 }) : text;
+  return `1 ${unitWord(pair.set, pair.from, 1)} = ${shown} ${tu.symbol}`;
+}
+
 const STEP_VALUES = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 75, 100, 250];
 const TEMP_C = [-40, -20, -10, 0, 5, 10, 15, 20, 25, 30, 37, 40, 50, 60, 80, 100, 150, 200];
 const TEMP_F = [-40, 0, 14, 32, 50, 68, 72, 86, 98.6, 100, 104, 150, 180, 212, 250, 300, 350, 400];
