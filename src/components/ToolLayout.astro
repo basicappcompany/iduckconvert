@@ -6,8 +6,9 @@ import { MEDIA_PAGES } from '../lib/media-pages';
 import { guideForTool, guidePath } from '../lib/guides';
 import { breadcrumbLd, faqLd, howToLd, webApplicationLd } from '../lib/seo';
 import { LAST_REVIEWED_TEXT } from '../lib/site';
-import { UNIT_PAIRS, bighaRows, type UnitPair } from '../lib/unit-pages';
+import { UNIT_PAIRS, bighaRows, pairFactor, type UnitPair } from '../lib/unit-pages';
 import { alternatesFor } from '../i18n';
+import { SEO_OVERRIDES } from '../lib/seo-pages';
 
 interface Props {
   tool: ToolLink;
@@ -27,16 +28,23 @@ const related = pair
 const guide = pair ? undefined : guideForTool(tool.slug);
 const path = `/${tool.slug}/`;
 const heading = pair ? `Convert ${pairName}` : /converter|fixer|generator|chunker|^compress|^trim|^merge/i.test(tool.name) ? tool.name : `${tool.name} converter`;
+const override = pair || media ? undefined : SEO_OVERRIDES[tool.slug];
+// A pair title carries the factor itself ("1 acre = 43,560 sq ft"), which is what the searcher is after. Temperature has no single factor.
+const pairFactorTitle = pair && pair.set !== 'temperature' ? `Convert ${pairName}: ${pairFactor(pair)} | iDuckConvert` : '';
 const title = pair
-  ? `Convert ${pairName}: exact factor and table | iDuckConvert`
+  ? pairFactorTitle && pairFactorTitle.length <= 66 ? pairFactorTitle : `Convert ${pairName}: exact factor and table | iDuckConvert`
   : media
     ? `${tool.name}: ${media.hook} | iDuckConvert`
-    : `${heading}: free, in your browser | iDuckConvert`;
+    : override
+      ? override.title
+      : `${heading}: free, in your browser | iDuckConvert`;
 const description = pair
   ? `${content.unit!.factor} Free ${pairName} converter with a table of common values. Runs in your browser; nothing is sent anywhere.`.slice(0, 160)
   : media
     ? media.description
-    : `${tool.summary} Free, no sign-up, no watermark${usesFiles ? ', and your files are never uploaded' : ''}.`.replace(/\.\s+Free/, '. Free');
+    : override
+      ? override.description
+      : `${tool.summary} Free, no sign-up, no watermark${usesFiles ? ', and your files are never uploaded' : ''}.`.replace(/\.\s+Free/, '. Free');
 const trail = [
   { name: 'Home', path: '/' },
   { name: tool.group, path: '/converters/' },
