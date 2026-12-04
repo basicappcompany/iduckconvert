@@ -51,18 +51,19 @@ test.describe('languages: pages', () => {
 });
 
 test.describe('languages: search engines and menu', () => {
-  test('a converter page lists every language and x-default; so does a translated community page', async ({ page }) => {
-    await page.goto('/mp4-to-mp3/');
-    const hrefs = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => `${e.getAttribute('hreflang')} ${e.getAttribute('href')}`));
-    expect(hrefs).toHaveLength(11);
-    expect(hrefs).toContain('es https://iduckconvert.com/es/mp4-to-mp3/');
-    expect(hrefs).toContain('en-US https://iduckconvert.com/mp4-to-mp3/');
-    expect(hrefs).toContain('x-default https://iduckconvert.com/mp4-to-mp3/');
-    await page.goto('/roadmap/');
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(11);
-    // A translated page is its own canonical address.
-    await page.goto('/es/mp4-to-mp3/');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://iduckconvert.com/es/mp4-to-mp3/');
+  test('only English (US) is indexed: English pages list no hreflang, machine translations are noindex,follow', async ({ page }) => {
+    for (const path of ['/mp4-to-mp3/', '/roadmap/', '/guides/how-to-make-a-gif-from-a-video/']) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute('content', 'index,follow,max-image-preview:large,max-snippet:-1');
+      await expect(page.locator('link[rel="alternate"][hreflang]'), path).toHaveCount(0);
+    }
+    for (const path of ['/es/mp4-to-mp3/', '/hi/', '/de/guides/how-to-make-a-gif-from-a-video/']) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute('content', 'noindex,follow');
+      await expect(page.locator('link[rel="alternate"][hreflang]'), path).toHaveCount(0);
+      // A translated page is still its own canonical address.
+      await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', `https://iduckconvert.com${path}`);
+    }
   });
 
   test('the language menu keeps you on the same converter and comes back', async ({ page }) => {
@@ -93,13 +94,14 @@ test.describe('languages: search engines and menu', () => {
     await expect(page).toHaveURL(/\/fr\/roadmap\/$/);
   });
 
-  test('the sitemap lists the translated pages with their language links', async ({ request }) => {
+  test('the sitemap lists English pages only, with no language links', async ({ request }) => {
     const index = await (await request.get('/sitemap-index.xml')).text();
     expect(index).toContain('sitemap-0.xml');
     const xml = await (await request.get('/sitemap-0.xml')).text();
-    expect(xml).toContain('<loc>https://iduckconvert.com/es/mp4-to-mp3/</loc>');
-    expect(xml).toContain('hreflang="tr" href="https://iduckconvert.com/tr/mp4-to-mp3/"');
-    expect(xml).toContain('<loc>https://iduckconvert.com/hi/</loc>');
+    expect(xml).toContain('<loc>https://iduckconvert.com/mp4-to-mp3/</loc>');
+    expect(xml).not.toContain('<loc>https://iduckconvert.com/es/mp4-to-mp3/</loc>');
+    expect(xml).not.toContain('<loc>https://iduckconvert.com/hi/</loc>');
+    expect(xml).not.toContain('hreflang=');
   });
 });
 
@@ -189,11 +191,8 @@ test.describe('languages: how-to guides', () => {
     });
   }
 
-  test('a guide lists its translations for search engines, and the converter page links to it in the language', async ({ page }) => {
+  test('a guide has its translations for visitors, and the converter page links to it in the language', async ({ page }) => {
     await page.goto(`/guides/${GUIDE}/`);
-    const hrefs = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => `${e.getAttribute('hreflang')} ${e.getAttribute('href')}`));
-    expect(hrefs).toContain(`es https://iduckconvert.com/es/guides/${GUIDE}/`);
-    expect(hrefs).toContain(`x-default https://iduckconvert.com/guides/${GUIDE}/`);
     // The language menu keeps you on the same guide.
     await page.locator('[data-lang-menu] summary').click();
     await page.locator('.lang-list a[hreflang="de"]').click();

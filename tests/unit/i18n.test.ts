@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOCALES, LOCALE_DATA, OTHER_LOCALES, alternatesFor, dictFor, hasTranslations, languageLinks, localePath, pairHasText, runLabelFor, splitLocalePath, toolText } from '../../src/i18n';
+import { LOCALES, LOCALE_DATA, OTHER_LOCALES, alternatesFor, isIndexed, dictFor, hasTranslations, languageLinks, localePath, pairHasText, runLabelFor, splitLocalePath, toolText } from '../../src/i18n';
 import { en, enTemplates } from '../../src/i18n/en';
 import { UI_TEXT } from '../../src/i18n/ui';
 import { PAGE_TOOLS, TOOLS, toolPath } from '../../src/lib/tools';
@@ -126,6 +126,10 @@ describe.each(MACHINE.map((l) => [l.code]))('%s converter text', (code) => {
 });
 
 describe('addresses and hreflang', () => {
+  it('search engines index English (US) only, and never a language nobody has read', () => {
+    expect(LOCALES.filter(isIndexed).map((l) => l.code)).toEqual(['en']);
+    for (const l of LOCALES) if (isIndexed(l)) expect(l.status, l.code).toBe('reviewed');
+  });
   it('lists every language for the home page and every converter, and only those', () => {
     expect(hasTranslations('/')).toBe(true);
     for (const tool of PAGE_TOOLS) expect(hasTranslations(toolPath(tool.slug)), tool.slug).toBe(true);
