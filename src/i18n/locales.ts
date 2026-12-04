@@ -46,6 +46,14 @@ export const LOCALES: readonly LocaleInfo[] = [
   { code: 'tr', hreflang: 'tr', path: 'tr', name: 'Turkish', native: 'Türkçe', og: 'tr_TR', status: 'machine' },
 ];
 
+/**
+ * True when search engines may index the language's pages: a person has read it (`status: 'reviewed'`).
+ * Since 5 Dec 2026 the machine translations are `noindex,follow`, out of the sitemap and out of hreflang
+ * (visitors can still use them): every iDuck site lost its Google traffic after the November 2026 core
+ * update, with no manual action, and unreviewed machine-translated pages were the likely cause.
+ */
+export const isIndexed = (l: LocaleInfo): boolean => l.status === 'reviewed';
+
 /** The languages that get their own pages: every one except English. */
 export const OTHER_LOCALES: readonly LocaleInfo[] = LOCALES.filter((l) => l.code !== DEFAULT_LOCALE && l.status !== 'planned');
 

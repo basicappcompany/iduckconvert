@@ -18,7 +18,7 @@ import { ptBR } from './pt-br';
 import { ru } from './ru';
 import { tr } from './tr';
 
-export { DEFAULT_LOCALE, LOCALES, OTHER_LOCALES, localeByCode, localeByPath, localePath, splitLocalePath, type LocaleInfo } from './locales';
+export { DEFAULT_LOCALE, LOCALES, OTHER_LOCALES, localeByCode, localeByPath, localePath, isIndexed, splitLocalePath, type LocaleInfo } from './locales';
 export type { Dict, LocaleData, ToolText, ToolTemplates, UiText } from './types';
 
 /** Every translated language's text, by locale code. English is built from the tool list itself. */
