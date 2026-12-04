@@ -20,6 +20,8 @@ Resume here in a new session. The full picture is `docs/status.html`. Base = iDu
 - [x] Site pages, 4 guides, sitemap, robots, canonical, OG/Twitter, og.png, favicon
 - [x] Unit tests (885 in 13 files) and browser tests (125, all passed in CI on PR #42; on this PC the WEBM recording test fails and the tests that use that clip do not run, and a full local run can run out of memory)
 - [x] Languages phase 1 (switch, hreflang, home page and every converter in 9 languages)
+- [x] English (US) only in search (PR #46, 5 Dec 2026): the nine machine translations are noindex,follow, out of the sitemap (184 URLs) and out of hreflang until a native speaker reads them, after Google stopped showing all iDuck sites (November 2026 core update, no manual action)
+- [ ] Search Console follow-up (owner): resubmit the sitemap, check Security issues and URL Inspection, export the reports again in two to four weeks (status item 11.10)
 - [x] Languages phase 2a: the helper in 9 languages
 - [x] Languages phase 2b: all 47 how-to guides in all nine languages
 - [x] Languages phase 3a: converter page text (664 sentences x 9 languages)
