@@ -24,6 +24,11 @@ export const UNIT_SOURCES: Record<string, UnitSource> = {
   pressure: { text: 'The standard atmosphere is exactly 101,325 pascals (BIPM) and the bar is exactly 100,000 pascals. The pound per square inch follows from the exact pound and inch definitions (NIST Special Publication 811). The millimetre of mercury is the conventional value 133.322387415 pascals and is treated as approximate.', url: 'https://www.nist.gov/pml/special-publication-811' },
   energy: { text: 'The thermochemical calorie is exactly 4.184 joules (NIST Special Publication 811), a kilowatt-hour is exactly 3.6 million joules, and a watt-hour is exactly 3,600 joules. The BTU used here (International Table) is 1,055.05585262 joules and is treated as approximate.', url: 'https://www.nist.gov/pml/special-publication-811' },
   'indian-land': { text: 'The square foot, square yard (gaj), square metre, acre and hectare are exact and follow the NIST definitions. Local units such as the bigha, biswa, katha, guntha and cent have no single national standard: the values here are commonly cited local figures, not read from each state\'s official land-revenue document, so check the record for your own district before relying on them.' },
+  power: { text: 'The watt is defined by the BIPM (SI Brochure). Mechanical horsepower (745.69987158 W) and the BTU per hour (International Table, 0.29307107 W) follow from NIST Special Publication 811; metric horsepower is exactly 735.49875 W (75 kgf·m/s). The refrigeration ton is 12,000 BTU per hour, which is treated as approximate.', url: 'https://www.bipm.org/en/publications/si-brochure' },
+  voltage: { text: 'The volt is defined by the BIPM (SI Brochure) and the prefixes micro, milli, kilo, mega and giga are exact powers of ten, so every conversion here is exact.', url: 'https://www.bipm.org/en/publications/si-brochure' },
+  frequency: { text: 'The hertz is defined by the BIPM (SI Brochure) as one cycle per second, and the metric prefixes are exact. One revolution per minute is exactly 1/60 Hz, and one radian per second is 1/(2π) Hz, which is irrational, so that unit is treated as approximate.', url: 'https://www.bipm.org/en/publications/si-brochure' },
+  angle: { text: 'A full turn is exactly 360 degrees, 400 gradians and 2π radians; an arcminute is 1/60 of a degree and an arcsecond 1/3600. The radian involves π, so conversions with it are treated as approximate.', url: 'https://www.bipm.org/en/publications/si-brochure' },
+  charge: { text: 'The coulomb is defined by the BIPM (SI Brochure); the elementary charge is exactly 1.602176634e-19 C since the 2019 redefinition. One amp-hour is exactly 3,600 coulombs, because an amp is a coulomb per second.', url: 'https://www.bipm.org/en/publications/si-brochure' },
   'number-scale': { text: 'The Indian numbering system names 100,000 a lakh and 10,000,000 a crore; the international system names 1,000,000 a million and 1,000,000,000 a billion (short scale). These are definitions, so the relationships are exact.' },
 };
 
@@ -33,6 +38,9 @@ const APPROXIMATE: Record<string, string[]> = {
   time: ['mo', 'yr'],
   pressure: ['mmhg'],
   energy: ['btu'],
+  power: ['btuh', 'rt'],
+  frequency: ['rads'],
+  angle: ['rad'],
   'indian-land': ['guntha', 'cent', 'katha-wb', 'biswa-up', 'bigha-up', 'bigha-raj', 'bigha-gj', 'bigha-wb', 'bigha-as'],
 };
 
