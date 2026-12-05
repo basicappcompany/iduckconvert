@@ -82,3 +82,8 @@ GitHub (`gh` and browser), Cloudflare, Google and GoDaddy were each checked with
 7. **Indian land units by state** (bigha, biswa, katha, guntha, cent): have someone check the values against each state's official land-revenue source.
 8. **Ask whether iDuckPDF and iDuckIMG should link to iDuckConvert** (the other two sites were not edited).
 9. **Have a person who reads each language check the translations** (all nine are machine-translated; see status item 10.5).
+
+## 5 December 2026: secret scan and commit identity
+
+- **Already fine:** every commit on every branch was scanned for API keys, tokens, private keys and secret files (`.env`, `.pem`, key stores, launcher scripts). Nothing found.
+- **Fixed:** commits now use `basicappcompany` with the GitHub noreply address (repo-local git config) instead of the machine-wide identity. No commit carries a work identity; no commit carries the company mailbox.
