@@ -825,6 +825,31 @@ function unitsContent(t: ToolLink): PageContent {
       { q: 'What is the difference between a calorie and a kilocalorie?', a: 'A food Calorie (written with a capital C) is a kilocalorie, which is 1,000 small calories. The kcal row is the one on food labels.' },
       { q: 'How many kilojoules are in a kilocalorie?', a: 'One kilocalorie is 4.184 kilojoules.' },
     ],
+    power: [
+      { q: 'How many watts is one horsepower?', a: 'One mechanical horsepower is about 745.7 watts, and one metric horsepower (PS) is 735.5 watts.' },
+      { q: 'How many kilowatts is 1 horsepower?', a: 'About 0.7457 kilowatts. Multiply horsepower by 0.7457 to get kW.' },
+      { q: 'What is a ton of refrigeration?', a: 'It is the cooling of melting one ton of ice in a day: 12,000 BTU per hour, or about 3.517 kW.' },
+    ],
+    voltage: [
+      { q: 'How many millivolts is 1 volt?', a: '1,000 millivolts make 1 volt.' },
+      { q: 'How many volts is 1 kilovolt?', a: '1 kilovolt is 1,000 volts.' },
+      { q: 'How many microvolts is 1 millivolt?', a: '1,000 microvolts make 1 millivolt.' },
+    ],
+    frequency: [
+      { q: 'How many Hz is 1 MHz?', a: '1 megahertz is 1,000,000 hertz.' },
+      { q: 'How many GHz is 2400 MHz?', a: '2,400 MHz is 2.4 GHz, the frequency of many Wi-Fi networks.' },
+      { q: 'How do I convert rpm to Hz?', a: 'Divide the revolutions per minute by 60: 3,000 rpm is 50 Hz.' },
+    ],
+    angle: [
+      { q: 'How many degrees is one radian?', a: 'One radian is about 57.2958 degrees, because 180 degrees is π radians.' },
+      { q: 'How many radians is 180 degrees?', a: '180 degrees is π radians, about 3.14159.' },
+      { q: 'How many gradians are in a right angle?', a: 'A right angle of 90 degrees is 100 gradians.' },
+    ],
+    charge: [
+      { q: 'How many coulombs is 1 Ah?', a: 'One amp-hour is 3,600 coulombs.' },
+      { q: 'How many mAh is 1 Ah?', a: '1 Ah is 1,000 mAh, or 3,600 coulombs.' },
+      { q: 'How many electrons make 1 coulomb?', a: 'About 6.24 × 10¹⁸ elementary charges.' },
+    ],
     'indian-land': [
       { q: 'How big is a bigha?', a: 'It depends on the state. A bigha is about 27,000 sq ft in Uttar Pradesh, about 17,424 sq ft in Gujarat and 14,400 sq ft in West Bengal and Assam. Always check the local revenue record before buying or selling land.' },
       { q: 'What is a gaj?', a: 'A gaj is a square yard, which is 9 square feet. Plot sizes in many cities are quoted in gaj.' },

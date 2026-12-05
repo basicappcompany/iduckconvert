@@ -456,6 +456,11 @@ export const TOOLS: readonly ToolLink[] = [
   unitTool('data-size-converter', 'Data size', 'data', 'Bytes, KB, MB, GB, TB, with the 1000 and 1024 rules explained.', 'kb mb gb tb byte kilobyte megabyte gigabyte storage', '💾'),
   unitTool('pressure-converter', 'Pressure', 'pressure', 'Pascal, bar, psi, atmospheres and more.', 'pascal bar psi atm mmhg tyre', '🎈'),
   unitTool('energy-converter', 'Energy', 'energy', 'Joules, calories, kilowatt-hours and more.', 'joule calorie kwh btu kcal electricity', '⚡'),
+  unitTool('power-converter', 'Power', 'power', 'Watts, kilowatts, horsepower, BTU per hour and more.', 'watt kilowatt horsepower hp btu refrigeration ton megawatt', '🔌'),
+  unitTool('voltage-converter', 'Voltage', 'voltage', 'Microvolts, millivolts, volts, kilovolts and more.', 'volt millivolt kilovolt microvolt megavolt electric potential', '🔋'),
+  unitTool('frequency-converter', 'Frequency', 'frequency', 'Hertz, kilohertz, megahertz, gigahertz, rpm and rad/s.', 'hertz hz khz mhz ghz thz rpm radians per second', '📻'),
+  unitTool('angle-converter', 'Angle', 'angle', 'Degrees, radians, gradians, arcminutes and turns.', 'degree radian gradian arcminute arcsecond turn rotation', '📐'),
+  unitTool('electric-charge-converter', 'Electric charge', 'charge', 'Coulombs, amp-hours, milliamp-hours and more.', 'coulomb amp hour milliamp hour mah battery charge', '🔌'),
   unitTool('indian-land-converter', 'Indian land units', 'indian-land', 'Bigha, gaj, acre, hectare and square feet, with a state note.', 'bigha gaj acre hectare sq ft biswa katha guntha land plot', '🌾'),
   // Numbers & text
   { slug: 'number-base-converter', name: 'Number bases', summary: 'Binary, octal, decimal and hexadecimal.', group: 'Numbers & text', emoji: '🔢', kind: 'bases', quick: 'To convert a number between bases, type it in any box: binary, octal, decimal or hex. The others update at once.', keywords: 'binary hex hexadecimal octal decimal base radix' },
