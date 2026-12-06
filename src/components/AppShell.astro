@@ -172,13 +172,13 @@ const popularTools = POPULAR_FOOTER.map((slug) => TOOLS.find((t) => t.slug === s
           </ul>
 
           <p class="nav-label">{d.alsoFrom}</p>
-          <a class="nav-item" href="https://iduckpdf.com/" rel="noopener">
+          <a class="nav-item" href="https://iduckpdf.com/" rel="noopener nofollow">
             <span class="nav-icon" aria-hidden="true">📚</span><span class="nav-text">iDuckPDF</span>
           </a>
-          <a class="nav-item" href="https://iduckimg.com/" rel="noopener">
+          <a class="nav-item" href="https://iduckimg.com/" rel="noopener nofollow">
             <span class="nav-icon" aria-hidden="true">🖼️</span><span class="nav-text">iDuckIMG</span>
           </a>
-          <a class="nav-item" href="https://iduckcalculator.com/" rel="noopener">
+          <a class="nav-item" href="https://iduckcalculator.com/" rel="noopener nofollow">
             <span class="nav-icon" aria-hidden="true">🧮</span><span class="nav-text">iDuckCalculator</span>
           </a>
         </div>
@@ -246,9 +246,9 @@ const popularTools = POPULAR_FOOTER.map((slug) => TOOLS.find((t) => t.slug === s
             <a class="link" href={lp('/privacy/')}>{d.footerPrivacy}</a>
             <a class="link" href={lp('/terms/')}>{d.footerTerms}</a>
             <a class="link" href={lp('/feedback/')}>{d.footerFeedback}</a>
-            <a class="link" href="https://iduckpdf.com/" rel="noopener">iDuckPDF</a>
-            <a class="link" href="https://iduckimg.com/" rel="noopener">iDuckIMG</a>
-            <a class="link" href="https://iduckcalculator.com/" rel="noopener">iDuckCalculator</a>
+            <a class="link" href="https://iduckpdf.com/" rel="noopener nofollow">iDuckPDF</a>
+            <a class="link" href="https://iduckimg.com/" rel="noopener nofollow">iDuckIMG</a>
+            <a class="link" href="https://iduckcalculator.com/" rel="noopener nofollow">iDuckCalculator</a>
           </p>
           <p class="mt-3">{format(d.footerLine, { date: LAST_UPDATED })}</p>
         </footer>
